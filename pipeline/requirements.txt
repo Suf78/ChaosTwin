@@ -1,0 +1,11 @@
+﻿openai>=1.40.0
+meta-sam-parser>=0.0.6
+pydantic>=2.7
+numpy>=1.26
+pandas>=2.2
+pyarrow>=16
+ruff>=0.4
+mypy>=1.10
+pytest>=8.2
+ffmpeg-python>=0.2.0
+python-dotenv>=1.0

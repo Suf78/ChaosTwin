@@ -1,0 +1,49 @@
+﻿# Secrets
+.env
+.env.local
+.env.*.local
+
+# Raw pipeline cache (never commit)
+data/raw/
+data/cache/
+
+# SUMO logs
+*.log
+sumo_logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+.next/
+out/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/settings.json
+.idea/
+
+# Cost and coverage
+coverage/
+*.lcov
+
+# Ignore all Markdown files
+*.md
+
+# Keep README files
+!README.md
+!**/README.md

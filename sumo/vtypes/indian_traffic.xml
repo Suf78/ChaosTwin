@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SUMO vehicle type definitions for Indian mixed traffic.
+     Uses the sublane model for lateral movement without strict lanes.
+     Tune sigma, speedFactor, minGapLat after calibration. -->
+<additional>
+
+  <!-- Car: standard sedan -->
+  <vType id="car"
+         accel="2.6" decel="4.5" maxSpeed="15.0"
+         length="4.5" width="1.9" height="1.5"
+         sigma="0.5" speedFactor="1.0" speedDev="0.1"
+         latAlignment="center" minGapLat="0.4"
+         color="0.34,0.71,0.91" guiShape="passenger"/>
+
+  <!-- Motorcycle: narrow, fast, high lateral freedom -->
+  <vType id="motorcycle"
+         accel="3.5" decel="5.0" maxSpeed="18.0"
+         length="2.2" width="0.8" height="1.2"
+         sigma="0.7" speedFactor="1.1" speedDev="0.2"
+         latAlignment="arbitrary" minGapLat="0.1"
+         color="0.94,0.89,0.26" guiShape="motorcycle"/>
+
+  <!-- Auto rickshaw: three-wheel proxy -->
+  <vType id="auto_rickshaw"
+         accel="1.8" decel="4.0" maxSpeed="12.0"
+         length="3.2" width="1.4" height="1.7"
+         sigma="0.6" speedFactor="0.95" speedDev="0.15"
+         latAlignment="arbitrary" minGapLat="0.25"
+         color="0.80,0.47,0.65" guiShape="delivery"/>
+
+  <!-- Bus: long, slow, keeps closer to left -->
+  <vType id="bus"
+         accel="1.2" decel="3.5" maxSpeed="10.0"
+         length="12.0" width="2.6" height="3.5"
+         sigma="0.3" speedFactor="0.9" speedDev="0.05"
+         latAlignment="right" minGapLat="0.5"
+         color="0.0,0.62,0.45" guiShape="bus"/>
+
+  <!-- Truck: largest vehicle -->
+  <vType id="truck"
+         accel="1.0" decel="3.0" maxSpeed="9.0"
+         length="9.0" width="2.5" height="3.5"
+         sigma="0.3" speedFactor="0.85" speedDev="0.05"
+         latAlignment="right" minGapLat="0.5"
+         color="0.91,0.62,0.0" guiShape="truck"/>
+
+</additional>
