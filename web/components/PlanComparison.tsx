@@ -240,8 +240,19 @@ export function PlanComparison({ bundle, selectedPlanId, onSelectPlan }: PlanCom
           </div>
 
           <div className="mt-4 pt-3 border-t border-line/60 text-[11px] font-mono text-text-lo flex justify-between">
-            <span>Tracking Confidence: 94.2%</span>
-            <span>Saturated Frames: 4.2%</span>
+            <span>
+              Count Confidence:{" "}
+              {typeof bundle?.observed?.quality?.countConfidence === "number" &&
+              bundle.observed.quality.countConfidence > 0
+                ? `${(bundle.observed.quality.countConfidence * 100).toFixed(1)}%`
+                : "not measured"}
+            </span>
+            <span>
+              Saturated Frames:{" "}
+              {typeof bundle?.observed?.quality?.saturatedFramePct === "number"
+                ? `${bundle.observed.quality.saturatedFramePct.toFixed(1)}%`
+                : "not measured"}
+            </span>
           </div>
         </div>
       </div>

@@ -5,11 +5,10 @@ import { Play, Zap, ShieldCheck, TrendingDown, Sparkles, Cpu, Activity, Compass,
 
 interface CatchyHeroProps {
   onExploreDemo: () => void;
-  onExploreLive: () => void;
   bundle?: any;
 }
 
-export function CatchyHero({ onExploreDemo, onExploreLive, bundle }: CatchyHeroProps) {
+export function CatchyHero({ onExploreDemo, bundle }: CatchyHeroProps) {
   const [activeMode, setActiveMode] = useState<"flow" | "physics" | "brain">("flow");
 
   const plans = bundle?.plans || [];
@@ -64,7 +63,7 @@ export function CatchyHero({ onExploreDemo, onExploreLive, bundle }: CatchyHeroP
       badgeText: "SUMO SUBLANE PHYSICS ENGINE",
       metric1: {
         label: "Lateral Resolution",
-        value: bundle?.calibration?.params?.lateralResolution ? `${bundle.calibration.params.lateralResolution}m` : "0.4m",
+        value: bundle?.calibration?.params?.lateralResolution ? `${bundle.calibration.params.lateralResolution}m` : "not measured",
         sub: "Sublane width",
         icon: Activity,
         color: "text-reality",
@@ -110,7 +109,7 @@ export function CatchyHero({ onExploreDemo, onExploreLive, bundle }: CatchyHeroP
           </div>
 
           <div className="text-xs font-mono text-text-lo hidden sm:flex items-center gap-2">
-            <span>Bangalore Arterial Corridors</span>
+            <span>{bundle?.clip?.location || "Traffic Digital Twin"}</span>
             <span>•</span>
             <span className="text-good font-semibold">Sublane Physics Calibrated</span>
           </div>
@@ -137,12 +136,12 @@ export function CatchyHero({ onExploreDemo, onExploreLive, bundle }: CatchyHeroP
             >
               <Play className="w-4 h-4 fill-bg0" /> Explore Interactive Demo
             </button>
-            <button
-              onClick={onExploreLive}
-              className="px-5 py-3 rounded-lg bg-bg2 border border-line text-text-hi hover:border-agent transition text-sm font-medium flex items-center gap-2"
+            <a
+              href="#calibration-accuracy"
+              className="px-5 py-3 rounded-lg bg-bg2 border border-line text-text-hi hover:border-twin transition text-sm font-medium flex items-center gap-2"
             >
-              <Zap className="w-4 h-4 text-agent" /> Watch Live AI Streaming
-            </button>
+              <ShieldCheck className="w-4 h-4 text-twin" /> Calibration &amp; Accuracy
+            </a>
             <a
               href="#system-architecture"
               className="px-4 py-3 rounded-lg text-text-mid hover:text-text-hi transition text-xs font-mono"

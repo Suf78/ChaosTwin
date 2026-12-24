@@ -42,15 +42,8 @@ def write_bundle(meta: dict, force: bool = False) -> dict:
     replay_data = json.loads((src_dir / "replay.json").read_text())
     plans_data = json.loads((src_dir / "plans.json").read_text())
 
-    if meta.get("title") and meta.get("location") and meta.get("location") != "Unknown":
-        title = meta["title"]
-        location = meta["location"]
-    elif "sample-2" in clip_name:
-        title = "Silk Board 4-Way Arterial Intersection"
-        location = "Central Silk Board Junction, Hosur Road & Outer Ring Road, Bangalore"
-    else:
-        title = "MG Road & Brigade Road (Bangalore CBD)"
-        location = "MG Road & Brigade Road Intersection, Bangalore, India"
+    title = meta.get("title") or clip_name
+    location = meta.get("location") or "Unknown"
 
     clip_meta = ClipMeta(
         id=clip_name,

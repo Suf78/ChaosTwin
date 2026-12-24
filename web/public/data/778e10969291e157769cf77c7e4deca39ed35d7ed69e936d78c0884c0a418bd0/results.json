@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "clip": {
     "id": "sample-2",
-    "title": "Silk Board 4-Way Arterial Intersection",
-    "location": "Central Silk Board Junction, Hosur Road & Outer Ring Road, Bangalore",
+    "title": "Coldwater 4-Way Intersection (Smoke Test)",
+    "location": "Downtown Coldwater, Michigan, USA (CBPU Fiber Webcam)",
     "durationSec": 50.01
   },
   "scene": {
@@ -22503,7 +22503,7 @@
       "reasoning": "Webster formula + SUMO grid search",
       "simulation": "Eclipse SUMO 1.26.0 (sublane model)"
     },
-    "createdAt": "2026-12-24T09:25:13.662558+00:00",
+    "createdAt": "2026-12-24T10:07:30.137983+00:00",
     "costUsd": 0.0
   }
 }

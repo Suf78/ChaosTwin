@@ -22,9 +22,9 @@ export function VisualShowcase() {
     },
     banner: {
       title: "ChaosTwin System Overview",
-      subtitle: "Turn a plain traffic video into a digital twin, then let AI find a better signal plan.",
+      subtitle: "Turn a plain traffic video into a digital twin, then let SUMO evaluate signal plans.",
       src: "/assets/hero_banner.jpg",
-      tags: ["-45.7% Delay Drop", "Bangalore CBD", "Cyber-Physical Twin", "Autonomous Flow"],
+      tags: ["Traffic Digital Twin", "SUMO Sublane", "Open Weights", "Zero API Keys"],
     },
   };
 

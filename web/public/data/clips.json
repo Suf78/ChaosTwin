@@ -1,16 +1,9 @@
 [
   {
-    "id": "sample-1",
-    "hash": "3c5fa24c4f400406c2f84a4908b2294c9fcdcd7df360de283bd1ddb2d025d844",
-    "title": "MG Road & Brigade Road (Bangalore CBD)",
-    "location": "MG Road & Brigade Road Intersection, Bangalore, India",
-    "durationSec": 58.38
-  },
-  {
     "id": "sample-2",
     "hash": "778e10969291e157769cf77c7e4deca39ed35d7ed69e936d78c0884c0a418bd0",
-    "title": "Silk Board 4-Way Arterial Intersection",
-    "location": "Central Silk Board Junction, Hosur Road & Outer Ring Road, Bangalore",
+    "title": "Coldwater 4-Way Intersection (Smoke Test)",
+    "location": "Downtown Coldwater, Michigan, USA (CBPU Fiber Webcam)",
     "durationSec": 50.01
   }
 ]

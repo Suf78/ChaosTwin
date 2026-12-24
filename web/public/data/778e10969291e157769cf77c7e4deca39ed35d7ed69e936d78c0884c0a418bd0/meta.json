@@ -8,5 +8,7 @@
   "fps": 10,
   "width": 1920,
   "height": 1080,
-  "codec": "h264"
+  "codec": "h264",
+  "title": "Coldwater 4-Way Intersection (Smoke Test)",
+  "location": "Downtown Coldwater, Michigan, USA (CBPU Fiber Webcam)"
 }

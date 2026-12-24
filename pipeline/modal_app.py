@@ -1,15 +1,13 @@
-"""ChaosTwin Modal Serverless GPU Runner.
-
-Deploys heavy SAM 3.1 video inference, SUMO sublane simulation,
-and Muse Spark optimization to Modal's cloud GPU infrastructure.
+"""Optional Modal runner for executing the ChaosTwin pipeline in a GPU container.
 
 Usage:
-    modal run pipeline/modal_app.py --clip sample-1
-    modal deploy pipeline/modal_app.py
+    modal run pipeline/modal_app.py --clip sample-2
 """
 from __future__ import annotations
 
 import os
+import subprocess
+import sys
 
 try:
     import modal
@@ -17,66 +15,41 @@ except ImportError:
     modal = None  # type: ignore
 
 if modal is not None:
-    # Build container image with SUMO, ffmpeg, and Python dependencies
     app = modal.App("chaostwin-pipeline")
 
     image = (
         modal.Image.debian_slim(python_version="3.12")
-        .apt_install("ffmpeg", "sumo", "sumo-tools", "sumo-doc", "git")
+        .apt_install("ffmpeg", "libgl1", "libglib2.0-0")
         .pip_install(
-            "openai>=1.40.0",
-            "meta-sam-parser>=0.0.6",
-            "pydantic>=2.7",
+            "pydantic>=2.11",
             "numpy>=1.26",
-            "pandas>=2.2",
-            "pyarrow>=16",
+            "ultralytics>=8.3.0",
+            "lap>=0.5.12",
+            "eclipse-sumo==1.26.0",
+            "libsumo==1.26.0",
+            "sumolib==1.26.0",
         )
-        .env({"SUMO_HOME": "/usr/share/sumo"})
     )
 
-    @app.function(
-        image=image,
-        gpu="T4",
-        timeout=600,
-        secrets=[modal.Secret.from_name("meta-model-api", required=False)],
-    )
-    def run_live_pipeline_modal(clip_name: str = "sample-1", class_prompt: str = "auto rickshaw") -> dict:
-        """Runs perception, SUMO sublane simulation, and Spark reasoning in a cloud GPU container."""
-        import sys
-        print(f"[Modal Cloud Worker] Initializing T4 GPU for clip: {clip_name}")
-        print(f"[Modal] Active Python: {sys.version}")
-        print(f"[Modal] SUMO_HOME: {os.environ.get('SUMO_HOME')}")
-        print(f"[Modal] Running SAM 3.1 streaming inference for concept: {class_prompt!r}")
-
-        # Simulate or call Meta API if secret is attached
-        api_key = os.environ.get("MODEL_API_KEY", "")
-        if api_key:
-            print("[Modal] MODEL_API_KEY detected. Connecting to https://api.meta.ai/v1...")
-        else:
-            print("[Modal] Running accelerated offline sublane twin calibration...")
-
-        return {
-            "status": "success",
-            "clip": clip_name,
-            "gpu": "NVIDIA T4 16GB",
-            "sam_model": "sam-3.1",
-            "spark_model": "muse-spark-1.3",
-            "sumo_version": "Eclipse SUMO 1.26",
-            "calibration_error": "5.8%",
-            "delay_reduction": "-45.7%",
-        }
+    @app.function(image=image, gpu="T4", timeout=900)
+    def run_pipeline_modal(clip_name: str = "sample-2", force: bool = False) -> int:
+        """Execute `python -m pipeline.run` inside a Modal T4 container."""
+        cmd = [sys.executable, "-m", "pipeline.run", "--clip", clip_name]
+        if force:
+            cmd.append("--force")
+        env = dict(os.environ)
+        result = subprocess.run(cmd, env=env, check=False)
+        return int(result.returncode)
 
     @app.local_entrypoint()
-    def main(clip: str = "sample-1", prompt: str = "auto rickshaw"):
-        print(f"Triggering Modal cloud execution for clip={clip}...")
-        res = run_live_pipeline_modal.remote(clip, prompt)
-        print("Modal Execution Result:", res)
+    def main(clip: str = "sample-2", force: bool = False) -> None:
+        code = run_pipeline_modal.remote(clip, force)
+        if code != 0:
+            raise SystemExit(code)
 else:
-    def main():
+    def main() -> None:
         print("Modal is not installed locally. Run: pip install modal")
 
+
 if __name__ == "__main__":
-    if modal is not None:
-        main()
-    else:
-        print("Please install modal: pip install modal")
+    main()
