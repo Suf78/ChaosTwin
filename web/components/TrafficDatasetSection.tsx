@@ -55,38 +55,30 @@ export function TrafficDatasetSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
           <div className="bg-bg2 border border-line rounded p-4 space-y-3 font-mono text-xs">
             <div className="flex items-center justify-between text-text-hi font-bold">
-              <span>imkevinabraham/traffic_analysis</span>
-              <a
-                href="https://github.com/imkevinabraham/traffic_analysis"
-                target="_blank"
-                rel="noreferrer"
-                className="text-twin hover:underline flex items-center gap-1"
-              >
-                GitHub <ExternalLink className="w-3 h-3" />
-              </a>
+              <span>Coldwater, Michigan Public Webcam (Smoke Test)</span>
             </div>
             <p className="text-text-mid font-sans text-xs">
-              Repository contains raw urban traffic intersection video feeds and OpenCV detection tracking modules.
+              Fixed-camera 4-way intersection clip from Downtown Coldwater, Michigan, USA (CBPU Fiber Webcam), used solely as a pipeline smoke test.
             </p>
             <div className="space-y-1 text-text-lo text-[11px]">
-              <div>• File: <code className="text-text-hi">data/traffic_analysis_dataset/traffic.mp4</code> (18 MB, 720p, 58.4s)</div>
-              <div>• File: <code className="text-text-hi">data/traffic_analysis_dataset/track_kalman.mp4</code> (1.3 MB, 800p, 20.8s)</div>
-              <div>• Ingested into: <code className="text-twin">data/clips/sample-1.mp4</code> &amp; <code className="text-twin">sample-2.mp4</code></div>
+              <div>• Bundle: <code className="text-twin">web/public/data/778e1096.../results.json</code></div>
+              <div>• Scene overlay: <code className="text-text-hi">scene_overlay.jpg</code> (4 stop lines + homography)</div>
+              <div>• Note: Right-hand US traffic; not an Indian junction benchmark.</div>
             </div>
           </div>
 
           <div className="bg-bg2 border border-line rounded p-4 space-y-3">
             <h3 className="text-xs font-mono text-text-hi font-bold flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-good" /> Ingestion &amp; Transcode Pipeline
+              <CheckCircle2 className="w-4 h-4 text-good" /> Ingestion &amp; Transcode Specs
             </h3>
             <p className="text-xs text-text-mid">
-              Standardized to 10 FPS H.264 MP4 with faststart flags. Verified compatible with standard video perception streaming specs.
+              Standardized to 10 FPS H.264 MP4 with faststart flags. All detections and SUMO replays shown on this page are precomputed.
             </p>
             <div className="bg-bg0 p-2.5 rounded border border-line font-mono text-[11px] text-text-mid space-y-1">
-              <div>Duration: <span className="text-text-hi">58.38 sec</span></div>
-              <div>Resolution: <span className="text-text-hi">1280 x 720</span></div>
-              <div>Sample Rate: <span className="text-twin">10 fps (584 frames total)</span></div>
-              <div>Vehicle Density: <span className="text-reality">Mixed Heterogeneous</span></div>
+              <div>Duration: <span className="text-text-hi">50.01 sec</span></div>
+              <div>Resolution: <span className="text-text-hi">1920 x 1080</span></div>
+              <div>Sample Rate: <span className="text-twin">10 fps (500 frames total)</span></div>
+              <div>Crossings Recorded: <span className="text-reality">18 (smoke test)</span></div>
             </div>
           </div>
         </div>

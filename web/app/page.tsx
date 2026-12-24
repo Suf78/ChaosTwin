@@ -6,7 +6,6 @@ import { PlayerView } from "@/components/PlayerView";
 import { PlanComparison } from "@/components/PlanComparison";
 import { CalibrationAccuracy } from "@/components/CalibrationAccuracy";
 import { TrafficDatasetSection } from "@/components/TrafficDatasetSection";
-import { VisualShowcase } from "@/components/VisualShowcase";
 import { Video, Database, ShieldCheck } from "lucide-react";
 
 const DEFAULT_CLIP_HASH = "778e10969291e157769cf77c7e4deca39ed35d7ed69e936d78c0884c0a418bd0";
@@ -151,9 +150,6 @@ export default function HomePage() {
 
             {/* Calibration & Accuracy Report */}
             <CalibrationAccuracy bundle={bundle} />
-
-            {/* System Blueprint & Visual Showcase */}
-            <VisualShowcase />
 
             {/* Traffic Dataset Section */}
             <TrafficDatasetSection />

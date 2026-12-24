@@ -182,13 +182,13 @@ export function PlanComparison({ bundle, selectedPlanId, onSelectPlan }: PlanCom
         </div>
       </div>
 
-      {/* AI Explanation & Engineering Checklist */}
+      {/* Signal Plan Search Explanation & Engineering Checklist */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-7 bg-bg1 border border-line rounded-lg p-5">
           <div className="flex items-center gap-2 mb-3">
             <Sparkles className="w-4 h-4 text-agent" />
             <h3 className="text-sm font-semibold font-mono text-text-hi uppercase">
-              AI Signal Optimization Reasoning
+              Signal Plan Search
             </h3>
           </div>
           <p className="text-sm text-text-mid leading-relaxed">
@@ -222,7 +222,7 @@ export function PlanComparison({ bundle, selectedPlanId, onSelectPlan }: PlanCom
               </span>
             </div>
             <p className="text-xs text-text-lo mb-3">
-              Measured vs simulated VPH per approach over 3 random seeds. Under 15% satisfies traffic engineering requirements.
+              Measured vs simulated VPH per approach on the unseen second half. Note: the SUMO twin uses --lefthand (Indian left-hand traffic), whereas Coldwater, Michigan drives on the right, so these figures are a smoke test only.
             </p>
 
             <div className="space-y-2">

@@ -35,7 +35,7 @@ export function CalibrationAccuracy({ bundle }: CalibrationAccuracyProps) {
             <span className="font-mono text-text-hi">
               [{Array.isArray(calib?.seeds) ? calib.seeds.join(", ") : "not measured"}]
             </span>
-            .
+            . The SUMO network is built with <code className="text-text-hi">--lefthand</code> for Indian left-hand traffic, whereas Michigan drives on the right, so the Coldwater delay figures are a smoke test and do not represent that junction.
           </p>
         </div>
 

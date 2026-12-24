@@ -1,6 +1,6 @@
 # ChaosTwin
 
-![ChaosTwin Hero Banner](docs/assets/hero_banner.jpg)
+![ChaosTwin Scene Overlay](docs/assets/scene_overlay.jpg)
 
 **Turn a plain traffic video into a calibrated Eclipse SUMO sublane digital twin and an optimized signal plan.**
 
@@ -45,6 +45,7 @@
 
 > **Important:** The bundled `sample-2` clip is a **pipeline smoke test only**, not an accuracy benchmark or an Indian junction evaluation:
 > - **Source clip**: Downtown Coldwater, Michigan, USA (CBPU Fiber Webcam, 50.01 s). Confirm republishing permission or replace with your own recorded Indian junction clip before sharing widely.
+> - **Left-hand vs. right-hand mismatch**: The SUMO network is built with `--lefthand` for Indian left-hand traffic, whereas Coldwater, Michigan drives on the right. Therefore, the Coldwater delay figures do not represent that Michigan junction.
 > - **Why it is only a smoke test**: It contains only **18** stop-line vehicle crossings across 2 active approaches (`east` and `west` had `0` crossings in the unseen second half), uses **assumed** baseline timings (`40s/40s` green, `3s` yellow, `2s` all-red), and has **no hand count** (`data/ground_truth.csv` is absent).
 
 | Clip | Manual count (`data/ground_truth.csv`) | ChaosTwin crossing count | Count error | Unseen-half smoke-test error | Simulated delay (5 unseen SUMO seeds) |
