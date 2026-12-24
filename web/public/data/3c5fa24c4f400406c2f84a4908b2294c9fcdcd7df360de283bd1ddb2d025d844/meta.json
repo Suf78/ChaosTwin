@@ -1,0 +1,12 @@
+{
+  "clipHash": "3c5fa24c4f400406c2f84a4908b2294c9fcdcd7df360de283bd1ddb2d025d844",
+  "clipName": "sample-1",
+  "srcPath": "data\\clips\\sample-1.mp4",
+  "transcodedPath": "data\\3c5fa24c4f400406c2f84a4908b2294c9fcdcd7df360de283bd1ddb2d025d844\\video.mp4",
+  "posterPath": "data\\3c5fa24c4f400406c2f84a4908b2294c9fcdcd7df360de283bd1ddb2d025d844\\poster.jpg",
+  "durationSec": 58.38,
+  "fps": 10,
+  "width": 1280,
+  "height": 720,
+  "codec": "h264"
+}

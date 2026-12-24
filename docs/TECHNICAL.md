@@ -133,10 +133,10 @@ Coordinates are normalised 0 to 1.
 
 ### 6.4 results.json (what the UI reads)
 ```
-{ schemaVersion: 1, clip: { id, title, location, durationSec },
+{ schemaVersion: 2, clip: { id, title, location, durationSec },
   scene, observed, calibration,
   replay: { hz: 5, vehicles: [{ id, class, t0, xy: number[] }] },   // packed
-  plans: [{ id, label, source: "baseline"|"webster"|"ai", cycleSec, phases: [{ approach, greenSec, offsetSec }],
+  plans: [{ id, label, source: "baseline"|"webster"|"search"|"ai", cycleSec, phases: [{ approach, greenSec, offsetSec }],
             metrics: { meanDelaySec, p95DelaySec, meanQueue, throughputVph } }],
   recommendedPlanId, explanation: { text, cautions: string[] },
   provenance: { models: {...}, createdAt, costUsd } }

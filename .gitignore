@@ -1,9 +1,15 @@
-﻿# Secrets
+# Secrets
 .env
 .env.local
 .env.*.local
 
-# Raw pipeline cache (never commit)
+# Raw pipeline cache and generated per-clip data (never commit)
+data/*/
+!data/clips/
+data/clips/*
+!data/clips/README.md
+data/*.mp4
+test_*_frame.jpg
 data/raw/
 data/cache/
 
@@ -37,13 +43,9 @@ Thumbs.db
 .vscode/settings.json
 .idea/
 
+# Model weights
+*.pt
+
 # Cost and coverage
 coverage/
 *.lcov
-
-# Ignore all Markdown files
-*.md
-
-# Keep README files
-!README.md
-!**/README.md

@@ -1,19 +1,22 @@
 """Pipeline orchestrator.
 
 Usage:
-    python pipeline/run.py --clip <name> [--force]
+    python -m pipeline.run --clip <name> [--force]
 """
 from __future__ import annotations
 
 import argparse
-import json
 import logging
-import os
 import sys
 from pathlib import Path
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 try:
     from dotenv import load_dotenv
+
     load_dotenv()
 except ImportError:
     pass
@@ -30,11 +33,12 @@ log = logging.getLogger("chaostwin.run")
 def main() -> None:
     parser = argparse.ArgumentParser(description="ChaosTwin pipeline")
     parser.add_argument("--clip", required=True, help="Clip name under data/clips/")
+    parser.add_argument("--title", default=None, help="Human-readable clip title")
+    parser.add_argument("--location", default=None, help="Junction location description")
     parser.add_argument("--force", action="store_true", help="Rerun all stages")
     args = parser.parse_args()
 
-    if args.force:
-        os.environ["PIPELINE_FORCE"] = "true"
+    force = args.force or PIPELINE_FORCE
 
     clips_dir = Path("data/clips")
     clip_path: Path | None = None
@@ -50,7 +54,14 @@ def main() -> None:
 
     log.info("=== Stage 0: Ingest ===")
     from pipeline.ingest.ingest import ingest
-    meta = ingest(clip_path, args.clip)
+
+    meta = ingest(
+        clip_path,
+        args.clip,
+        force=force,
+        title=args.title,
+        location=args.location,
+    )
     clip_hash = meta["clipHash"]
     log.info("Clip hash: %s", clip_hash[:12])
 
@@ -63,15 +74,12 @@ def main() -> None:
     ]
     for module_name, fn_name, output_file in stages:
         out = PIPELINE_DATA_DIR / clip_hash / output_file
-        if out.exists() and not PIPELINE_FORCE:
-            log.info("%s already done — skipping.", output_file)
+        if out.exists() and not force:
+            log.info("%s already done - skipping.", output_file)
             continue
-        try:
-            mod = __import__(f"pipeline.{module_name}", fromlist=[fn_name])
-            fn = getattr(mod, fn_name)
-            fn(meta)
-        except (ImportError, AttributeError):
-            log.warning("%s not yet implemented — skipping.", module_name)
+        mod = __import__(f"pipeline.{module_name}", fromlist=[fn_name])
+        fn = getattr(mod, fn_name)
+        fn(meta, force=force)
 
     log.info("=== Pipeline complete for clip: %s ===", args.clip)
 

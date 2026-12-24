@@ -33,7 +33,7 @@
          accel="1.2" decel="3.5" maxSpeed="10.0"
          length="12.0" width="2.6" height="3.5"
          sigma="0.3" speedFactor="0.9" speedDev="0.05"
-         latAlignment="right" minGapLat="0.5"
+         latAlignment="left" minGapLat="0.5"
          color="0.0,0.62,0.45" guiShape="bus"/>
 
   <!-- Truck: largest vehicle -->
@@ -41,7 +41,7 @@
          accel="1.0" decel="3.0" maxSpeed="9.0"
          length="9.0" width="2.5" height="3.5"
          sigma="0.3" speedFactor="0.85" speedDev="0.05"
-         latAlignment="right" minGapLat="0.5"
+         latAlignment="left" minGapLat="0.5"
          color="0.91,0.62,0.0" guiShape="truck"/>
 
 </additional>

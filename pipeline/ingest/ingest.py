@@ -10,7 +10,7 @@ import logging
 import subprocess
 from pathlib import Path
 
-from pipeline.config import PIPELINE_DATA_DIR, PIPELINE_FORCE, SAMPLE_FPS
+from pipeline.config import PIPELINE_DATA_DIR, SAMPLE_FPS
 
 log = logging.getLogger(__name__)
 
@@ -57,7 +57,13 @@ def transcode(src: Path, dst: Path, fps: int) -> None:
     )
 
 
-def ingest(clip_path: Path, clip_name: str) -> dict:
+def ingest(
+    clip_path: Path,
+    clip_name: str,
+    force: bool = False,
+    title: str | None = None,
+    location: str | None = None,
+) -> dict:
     """Ingest a clip. Returns meta dict with clip_hash and output paths."""
     if not clip_path.exists():
         raise FileNotFoundError(f"Clip not found: {clip_path}")
@@ -90,7 +96,7 @@ def ingest(clip_path: Path, clip_name: str) -> dict:
     out_dir = PIPELINE_DATA_DIR / clip_hash
     meta_path = out_dir / "meta.json"
 
-    if meta_path.exists() and not PIPELINE_FORCE:
+    if meta_path.exists() and not force:
         log.info("Ingest already done for %s — skipping.", clip_hash[:8])
         return json.loads(meta_path.read_text())
 
@@ -101,7 +107,17 @@ def ingest(clip_path: Path, clip_name: str) -> dict:
     log.info("Transcoding to %s at %d fps", transcoded, SAMPLE_FPS)
     transcode(clip_path, transcoded, SAMPLE_FPS)
 
-    poster_time = max(0, duration * 0.85)
+    t_info = probe(transcoded)
+    t_streams = [s for s in t_info["streams"] if s["codec_type"] == "video"]
+    if not t_streams:
+        raise ValueError("No video stream found in transcoded clip.")
+    t_vs = t_streams[0]
+    t_duration = float(t_info["format"].get("duration", duration))
+    t_width = int(t_vs.get("width", 0))
+    t_height = int(t_vs.get("height", 0))
+    t_codec = t_vs.get("codec_name", "").lower()
+
+    poster_time = max(0, t_duration * 0.85)
     poster_path = out_dir / "poster.jpg"
     subprocess.run(
         [
@@ -115,14 +131,16 @@ def ingest(clip_path: Path, clip_name: str) -> dict:
     meta = {
         "clipHash": clip_hash,
         "clipName": clip_name,
+        "title": title or clip_name,
+        "location": location or "Unknown",
         "srcPath": str(clip_path),
         "transcodedPath": str(transcoded),
         "posterPath": str(poster_path),
-        "durationSec": round(duration, 2),
+        "durationSec": round(t_duration, 2),
         "fps": SAMPLE_FPS,
-        "width": int(vs.get("width", 0)),
-        "height": height,
-        "codec": codec,
+        "width": t_width,
+        "height": t_height,
+        "codec": t_codec,
     }
     meta_path.write_text(json.dumps(meta, indent=2))
     log.info("Ingest complete: %s", meta_path)

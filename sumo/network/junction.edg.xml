@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges>
+  <!-- Inbound edges (towards J0) -->
+  <edge id="north_in" from="N" to="J0" numLanes="2" speed="13.89" width="3.5"/>
+  <edge id="south_in" from="S" to="J0" numLanes="2" speed="13.89" width="3.5"/>
+  <edge id="east_in" from="E" to="J0" numLanes="2" speed="13.89" width="3.5"/>
+  <edge id="west_in" from="W" to="J0" numLanes="2" speed="13.89" width="3.5"/>
+
+  <!-- Outbound edges (away from J0) -->
+  <edge id="north_out" from="J0" to="N" numLanes="2" speed="13.89" width="3.5"/>
+  <edge id="south_out" from="J0" to="S" numLanes="2" speed="13.89" width="3.5"/>
+  <edge id="east_out" from="J0" to="E" numLanes="2" speed="13.89" width="3.5"/>
+  <edge id="west_out" from="J0" to="W" numLanes="2" speed="13.89" width="3.5"/>
+</edges>

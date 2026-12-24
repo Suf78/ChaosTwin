@@ -8,7 +8,6 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-
 # ── scene.json (6.1) ──────────────────────────────────────────────────────
 
 class Approach(BaseModel):
@@ -148,7 +147,7 @@ class PlanMetrics(BaseModel):
 class Plan(BaseModel):
     id: str
     label: str
-    source: Literal["baseline", "webster", "ai"]
+    source: Literal["baseline", "webster", "search", "ai"]
     cycle_sec: int = Field(alias="cycleSec")
     phases: list[Phase]
     metrics: PlanMetrics
@@ -161,6 +160,14 @@ class Explanation(BaseModel):
     cautions: list[str]
 
 
+class PlansSchema(BaseModel):
+    plans: list[Plan]
+    recommended_plan_id: str = Field(alias="recommendedPlanId")
+    explanation: Explanation
+
+    model_config = {"populate_by_name": True}
+
+
 class Provenance(BaseModel):
     models: dict[str, str]
     created_at: str = Field(alias="createdAt")
@@ -170,7 +177,7 @@ class Provenance(BaseModel):
 
 
 class ResultsSchema(BaseModel):
-    schema_version: Literal[1] = Field(1, alias="schemaVersion")
+    schema_version: Literal[2] = Field(2, alias="schemaVersion")
     clip: ClipMeta
     scene: SceneSchema
     observed: ObservedSchema

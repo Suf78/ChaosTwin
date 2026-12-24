@@ -1,11 +1,17 @@
 ﻿openai>=1.40.0
 meta-sam-parser>=0.0.6
-pydantic>=2.7
+pydantic>=2.11
 numpy>=1.26
 pandas>=2.2
 pyarrow>=16
 ruff>=0.4
 mypy>=1.10
 pytest>=8.2
-ffmpeg-python>=0.2.0
 python-dotenv>=1.0
+# Ultralytics YOLO-World + ByteTrack (AGPL-3.0 license)
+ultralytics>=8.3.0
+lap>=0.5.12
+# Eclipse SUMO digital twin
+eclipse-sumo==1.26.0
+libsumo==1.26.0
+sumolib==1.26.0

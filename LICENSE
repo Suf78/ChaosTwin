@@ -1,0 +1,10 @@
+GNU AFFERO GENERAL PUBLIC LICENSE
+Version 3, 19 November 2007
+
+Copyright (C) 2026 ChaosTwin Contributors
+
+This project uses Ultralytics (AGPL-3.0) for vehicle detection/tracking and
+Eclipse SUMO (EPL-2.0) for traffic simulation. Accordingly, this repository
+is made available under the terms of the GNU Affero General Public License v3.0.
+
+See https://www.gnu.org/licenses/agpl-3.0.txt for the full license text.
