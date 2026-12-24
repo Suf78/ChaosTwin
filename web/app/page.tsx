@@ -6,7 +6,7 @@ import { PlayerView } from "@/components/PlayerView";
 import { PlanComparison } from "@/components/PlanComparison";
 import { CalibrationAccuracy } from "@/components/CalibrationAccuracy";
 import { TrafficDatasetSection } from "@/components/TrafficDatasetSection";
-import { Video, Database, ShieldCheck } from "lucide-react";
+import { Video, FileVideo, ShieldCheck } from "lucide-react";
 
 const DEFAULT_CLIP_HASH = "778e10969291e157769cf77c7e4deca39ed35d7ed69e936d78c0884c0a418bd0";
 
@@ -86,10 +86,10 @@ export default function HomePage() {
               <ShieldCheck className="w-3.5 h-3.5 text-twin" /> Calibration
             </a>
             <a
-              href="#dataset-section"
+              href="#smoke-test-clip"
               className="hidden md:flex items-center gap-1.5 text-text-mid hover:text-text-hi transition"
             >
-              <Database className="w-3.5 h-3.5 text-twin" /> Dataset
+              <FileVideo className="w-3.5 h-3.5 text-twin" /> Smoke Test
             </a>
           </div>
         </div>
