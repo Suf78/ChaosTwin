@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contributing Guide
+    url: https://github.com/Suf78/ChaosTwin/blob/main/CONTRIBUTING.md
+    about: Read setup instructions, coding standards, and ECWoC workflow before opening an issue.
+  - name: Code of Conduct
+    url: https://github.com/Suf78/ChaosTwin/blob/main/CODE_OF_CONDUCT.md
+    about: Community standards for all contributors and maintainers.

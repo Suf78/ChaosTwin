@@ -1,5 +1,11 @@
 # ChaosTwin
 
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB.svg)](pipeline/requirements.txt)
+[![Next.js 15](https://img.shields.io/badge/Next.js-15-black.svg)](web/package.json)
+[![Eclipse SUMO 1.26.0](https://img.shields.io/badge/SUMO-1.26.0-orange.svg)](sumo/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
 ![ChaosTwin Scene Overlay](docs/assets/scene_overlay.jpg)
 
 **Turn a plain traffic video into a calibrated Eclipse SUMO sublane digital twin and an optimized signal plan.**
@@ -132,6 +138,29 @@ for vid, depart_t in scheduled.items():
 
 ---
 
+## Tech Stack
+
+| Layer | Technologies |
+|---|---|
+| **Computer Vision & Tracking** | Python 3.12+, Ultralytics `YOLOv8s-Worldv2`, `ByteTrack`, OpenCV (`cv2.findHomography`) |
+| **Traffic Simulation** | Eclipse SUMO 1.26.0 (`netconvert`, `libsumo`, `sumolib`) with 0.4 m sublane model |
+| **Data & Validation** | Pydantic v2, NumPy, Pandas, PyArrow, `pytest`, `ruff` |
+| **Web Frontend** | Next.js 15 (App Router), React 19, TypeScript (strict), Tailwind CSS, Three.js, Zustand |
+| **Tooling & CI** | `pnpm`, `Makefile`, GitHub Actions |
+
+## Project Structure
+
+```text
+ChaosTwin/
+├── pipeline/      # Ingest, scene geometry, YOLO-World perception, analytics, SUMO twin, planner, bundle
+├── sumo/          # Left-hand SUMO junction network & Indian heterogeneous vehicle type definitions
+├── web/           # Key-free Next.js 15 web app consuming precomputed results.json bundles
+├── docs/          # PRD, TECHNICAL, FRONTEND_DESIGN, PLAN, and ECWoC starter issues
+└── .github/       # Issue templates, PR template, and CI workflow
+```
+
+---
+
 ## Prerequisites & Setup
 
 - **Node.js** (LTS) + **pnpm**
@@ -171,6 +200,17 @@ make web                                             # start Next.js dev server 
 | **Holdout / Unseen Half** | Testing a calibrated twin on the second half of the clip that was never used during parameter tuning. |
 | **Uninserted-Vehicle Penalty** | Adding remaining simulation time (`duration - depart`) for vehicles stuck outside a gridlocked junction so broken signal plans cannot score well. |
 | **Smoke Test** | An end-to-end check proving the code runs without crashing; not a proof of real-world accuracy. |
+
+---
+
+## Contributing & ECWoC
+
+Contributions are welcome! ChaosTwin is open to **Elite Coders Winter of Code (ECWoC)** contributors.
+
+1. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup, branching, and PR guidelines.
+2. Follow our [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+3. Pick an open issue (labeled `Level 1`, `Level 2`, or `Level 3` — see [`docs/ECWOC_ISSUES.md`](docs/ECWOC_ISSUES.md) for starter tasks) and comment to get assigned before opening a PR.
+4. Security issues should be reported privately per [`SECURITY.md`](SECURITY.md).
 
 ---
 

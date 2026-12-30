@@ -1,0 +1,57 @@
+name: Feature Request / Enhancement
+description: Propose a new feature, improvement, or ECWoC task for ChaosTwin
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea to improve ChaosTwin? Describe it clearly below.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - pipeline (Python ingest / perception / analytics)
+        - sumo (Digital twin / calibration / planner)
+        - web (Next.js frontend / 3D / charts)
+        - docs / testing / CI
+    validations:
+      required: true
+
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Suggested Difficulty (ECWoC)
+      options:
+        - Level 1 (3 pts - good first issue)
+        - Level 2 (7 pts - intermediate)
+        - Level 3 (10 pts - advanced)
+        - Not sure
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Motivation
+      description: What problem does this solve or what capability does it add?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe how you envision this working, including any schema or UI impact.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: How will we know this feature is complete and tested?
+      placeholder: |
+        - [ ] Unit tests added in pipeline/tests/
+        - [ ] make check passes
+        - [ ] Docs updated if applicable
