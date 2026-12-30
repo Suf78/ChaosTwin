@@ -86,8 +86,9 @@ ChaosTwin/
 ## ECWoC Contribution Workflow
 
 1. **Find an Issue:** Browse open issues in the [Issues tab](https://github.com/Suf78/ChaosTwin/issues) (filtered by `good first issue`, `Level 1`, `Level 2`, or `Level 3`).
-2. **Request Assignment:** Comment on the issue explaining your approach and ask to be assigned. **Wait for a Project Admin or Mentor to assign you before starting work.**
-   - Contributors are generally assigned **one issue at a time** to keep reviews fast and avoid bottlenecks.
+2. **Request Assignment:** Comment `/assign` (or `assign me`) on an unassigned issue to be assigned automatically by the bot.
+   - Contributors are limited to **one active issue at a time** to keep reviews fast and avoid bottlenecks.
+   - If you can no longer work on an issue, comment `/unassign` to release it for others.
 3. **Create a Branch:** Always branch off `main` using a descriptive name:
    - `feat/<short-description>` for new features
    - `fix/<short-description>` for bug fixes
