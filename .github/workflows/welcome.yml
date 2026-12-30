@@ -28,7 +28,7 @@ jobs:
               owner,
               repo,
               issue_number: context.payload.issue.number,
-              body: `Thanks for opening this issue, @${author}! 👋\n\nA maintainer will review and label it shortly. If you'd like to work on an open issue, comment \`/assign\` on it.`
+              body: `Thanks for opening this issue, @${author}! 👋\n\nA maintainer will review and label it shortly. If you'd like to work on an open issue, comment \`/assign\` on it.\n\n> If you find ChaosTwin interesting, feel free to give the repo a ⭐ star so more contributors can discover it!`
             });
 
   welcome-pr:
@@ -54,5 +54,5 @@ jobs:
               owner,
               repo,
               issue_number: pr.number,
-              body: `Thanks for your Pull Request, @${author}! 🚀\n\nOur CI checks (\`ruff\`, \`pytest\`, \`validate_bundle\`, and \`web\` lint/build) will run automatically. A Project Admin or Mentor will review your changes soon.${issueNote}`
+              body: `Thanks for your Pull Request, @${author}! 🚀\n\nOur CI checks (\`ruff\`, \`pytest\`, \`validate_bundle\`, and \`web\` lint/build) will run automatically. A Project Admin or Mentor will review your changes soon.${issueNote}\n\n> If you enjoyed contributing to ChaosTwin, consider giving the repo a ⭐ star!`
             });
