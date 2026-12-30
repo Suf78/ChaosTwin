@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import logging
 import shutil
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from pipeline.config import PIPELINE_DATA_DIR
@@ -58,7 +58,7 @@ def write_bundle(meta: dict, force: bool = False) -> dict:
             "reasoning": "Webster formula + SUMO grid search",
             "simulation": "Eclipse SUMO 1.26.0 (sublane model)",
         },
-        createdAt=datetime.now(timezone.utc).isoformat(),
+        createdAt=datetime.now(UTC).isoformat(),
         costUsd=0.0,
     )
 
