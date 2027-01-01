@@ -36,6 +36,24 @@ def main() -> None:
     parser.add_argument("--title", default=None, help="Human-readable clip title")
     parser.add_argument("--location", default=None, help="Junction location description")
     parser.add_argument("--force", action="store_true", help="Rerun all stages")
+    parser.add_argument(
+        "--sat-flow",
+        type=float,
+        default=None,
+        help="Webster saturation flow per junction in PCU/hr (overrides WEBSTER_SAT_FLOW_PCU_PER_HR)",
+    )
+    parser.add_argument(
+        "--startup-lost-time",
+        type=float,
+        default=None,
+        help="Webster startup lost time per phase in seconds (overrides WEBSTER_STARTUP_LOST_TIME_SEC)",
+    )
+    parser.add_argument(
+        "--lost-time",
+        type=float,
+        default=None,
+        help="Override total Webster lost time per cycle in seconds",
+    )
     args = parser.parse_args()
 
     force = args.force or PIPELINE_FORCE
@@ -63,6 +81,12 @@ def main() -> None:
         location=args.location,
     )
     clip_hash = meta["clipHash"]
+    if args.sat_flow is not None:
+        meta["websterSatFlowPcuPerHr"] = args.sat_flow
+    if args.startup_lost_time is not None:
+        meta["websterStartupLostTimeSec"] = args.startup_lost_time
+    if args.lost_time is not None:
+        meta["websterLostTimeSec"] = args.lost_time
     log.info("Clip hash: %s", clip_hash[:12])
 
     stages = [

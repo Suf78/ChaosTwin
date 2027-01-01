@@ -9,7 +9,12 @@ from __future__ import annotations
 import json
 import logging
 
-from pipeline.config import PIPELINE_DATA_DIR, PLAN_ALL_RED_SEC
+from pipeline.config import (
+    PIPELINE_DATA_DIR,
+    PLAN_ALL_RED_SEC,
+    WEBSTER_SAT_FLOW_PCU_PER_HR,
+    WEBSTER_STARTUP_LOST_TIME_SEC,
+)
 from pipeline.planner.search import (
     YELLOW_SEC,
     evaluate_plan_over_seeds,
@@ -31,7 +36,13 @@ SELECT_SEEDS = [11, 22, 33]
 REPORT_SEEDS = [101, 202, 303, 404, 505]
 
 
-def generate_and_score(meta: dict, force: bool = False) -> dict:
+def generate_and_score(
+    meta: dict,
+    force: bool = False,
+    sat_flow_pcu_per_hr: float | None = None,
+    startup_lost_time_sec: float | None = None,
+    lost_time_sec: float | None = None,
+) -> dict:
     clip_hash = meta["clipHash"]
     out_dir = PIPELINE_DATA_DIR / clip_hash
     plans_path = out_dir / "plans.json"
@@ -90,7 +101,29 @@ def generate_and_score(meta: dict, force: bool = False) -> dict:
     )
 
     # 2. Webster equisaturation plan
-    webster_cfg = compute_webster_timing(observed, duration_sec=duration_sec)
+    effective_sat_flow = (
+        sat_flow_pcu_per_hr
+        if sat_flow_pcu_per_hr is not None
+        else float(meta.get("websterSatFlowPcuPerHr", WEBSTER_SAT_FLOW_PCU_PER_HR))
+    )
+    effective_startup_lost = (
+        startup_lost_time_sec
+        if startup_lost_time_sec is not None
+        else float(meta.get("websterStartupLostTimeSec", WEBSTER_STARTUP_LOST_TIME_SEC))
+    )
+    effective_lost_time = (
+        lost_time_sec if lost_time_sec is not None else meta.get("websterLostTimeSec")
+    )
+    if effective_lost_time is not None:
+        effective_lost_time = float(effective_lost_time)
+
+    webster_cfg = compute_webster_timing(
+        observed,
+        duration_sec=duration_sec,
+        sat_flow_pcu_per_hr=effective_sat_flow,
+        startup_lost_time_sec=effective_startup_lost,
+        lost_time_sec=effective_lost_time,
+    )
     webster_metrics = evaluate_plan_over_seeds(
         observed=observed,
         work_dir=work_dir,
@@ -169,7 +202,7 @@ def generate_and_score(meta: dict, force: bool = False) -> dict:
 
     cautions = [
         "Baseline timings are assumed (40s/40s green, 3s yellow, 2s all-red) because no on-site signal log was provided.",
-        f"Webster calculation assumes saturation flow = {webster_cfg['satFlowAssumptionPcuPerHr']:.0f} PCU/hr (Y={webster_cfg['Y']:.3f}).",
+        f"Webster calculation uses saturation flow = {webster_cfg['satFlowAssumptionPcuPerHr']:.0f} PCU/hr, lost time = {webster_cfg['lostTimeSec']:.1f}s (Y={webster_cfg['Y']:.3f}).",
         "Scoring includes uninserted-vehicle horizon penalties so gridlocked plans cannot rank well.",
     ]
     if webster_cfg["oversaturated"]:

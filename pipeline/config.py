@@ -41,8 +41,17 @@ SUMO_REPLAY_HZ: int = int(os.environ.get("SUMO_REPLAY_HZ", "5"))
 PLAN_MIN_CYCLE_SEC: int = int(os.environ.get("PLAN_MIN_CYCLE_SEC", "40"))
 PLAN_MAX_CYCLE_SEC: int = int(os.environ.get("PLAN_MAX_CYCLE_SEC", "120"))
 PLAN_MIN_GREEN_SEC: int = int(os.environ.get("PLAN_MIN_GREEN_SEC", "7"))
+PLAN_YELLOW_SEC: int = int(os.environ.get("PLAN_YELLOW_SEC", "3"))
 PLAN_ALL_RED_SEC: int = int(os.environ.get("PLAN_ALL_RED_SEC", "2"))
 PLAN_MAX_CANDIDATES: int = int(os.environ.get("PLAN_MAX_CANDIDATES", "8"))
+
+# Webster signal timing defaults (per junction)
+WEBSTER_SAT_FLOW_PCU_PER_HR: float = float(
+    os.environ.get("WEBSTER_SAT_FLOW_PCU_PER_HR", "1800.0")
+)
+WEBSTER_STARTUP_LOST_TIME_SEC: float = float(
+    os.environ.get("WEBSTER_STARTUP_LOST_TIME_SEC", "0.0")
+)
 
 # Caching and storage
 PIPELINE_CACHE_DIR: Path = Path(os.environ.get("PIPELINE_CACHE_DIR", "data/cache"))

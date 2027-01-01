@@ -13,6 +13,7 @@ from pipeline.config import (
     PLAN_MAX_CYCLE_SEC,
     PLAN_MIN_CYCLE_SEC,
     PLAN_MIN_GREEN_SEC,
+    PLAN_YELLOW_SEC,
 )
 from pipeline.schemas.models import ObservedSchema, Phase, PlanMetrics
 from pipeline.twin.demand_gen import generate_routes
@@ -24,7 +25,7 @@ from pipeline.twin.replay_export import (
 
 log = logging.getLogger(__name__)
 
-YELLOW_SEC = 3
+YELLOW_SEC = PLAN_YELLOW_SEC
 
 
 def write_tls_additional(
